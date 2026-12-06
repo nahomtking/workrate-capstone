@@ -1,0 +1,232 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  EMPLOYEE
+  EMPLOYER
+  ADMIN
+}
+
+enum OrganizationStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum MembershipRole {
+  OWNER
+  HR_MANAGER
+  EVALUATOR
+}
+
+enum EmploymentStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+enum EvaluationStatus {
+  DRAFT
+  SUBMITTED
+  ACKNOWLEDGED
+  DISPUTED
+}
+
+enum RatingCategory {
+  PUNCTUALITY
+  JOB_KNOWLEDGE
+  WORK_QUALITY
+  PRODUCTIVITY
+  TEAMWORK
+  COMMUNICATION
+  PROBLEM_SOLVING
+  PROFESSIONAL_CONDUCT
+  ADAPTABILITY
+  INITIATIVE
+}
+
+enum DisputeStatus {
+  OPEN
+  UNDER_REVIEW
+  RESOLVED
+  REJECTED
+}
+
+model User {
+  id                    Int                   @id @default(autoincrement())
+  name                  String
+  email                 String                @unique
+  passwordHash          String
+  role                  UserRole
+  createdAt             DateTime              @default(now())
+  updatedAt             DateTime              @updatedAt
+
+  employeeProfile       EmployeeProfile?
+  memberships           OrganizationMember[]
+  evaluationsCreated    Evaluation[]          @relation("EvaluationCreator")
+  accessGrantsGiven     ProfileAccessGrant[]  @relation("GrantCreator")
+  accessLogs            ProfileAccessLog[]    @relation("AccessActor")
+}
+
+model EmployeeProfile {
+  id             Int                  @id @default(autoincrement())
+  userId         Int                  @unique
+  headline       String?
+  bio            String?
+  location       String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+
+  user           User                 @relation(fields: [userId], references: [id])
+  employments    Employment[]
+  evaluations    Evaluation[]
+  disputes       EvaluationDispute[]
+  accessGrants   ProfileAccessGrant[]
+  accessLogs     ProfileAccessLog[]
+}
+
+model Organization {
+  id                 Int                  @id @default(autoincrement())
+  name               String
+  description        String?
+  website            String?
+  location           String?
+  registrationNumber String?              @unique
+  verificationStatus OrganizationStatus   @default(PENDING)
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+
+  memberships        OrganizationMember[]
+  employments        Employment[]
+  evaluations        Evaluation[]
+  accessGrants       ProfileAccessGrant[]
+  accessLogs         ProfileAccessLog[]
+}
+
+model OrganizationMember {
+  id             Int              @id @default(autoincrement())
+  userId         Int
+  organizationId Int
+  role           MembershipRole   @default(EVALUATOR)
+  createdAt      DateTime         @default(now())
+
+  user           User             @relation(fields: [userId], references: [id])
+  organization   Organization    @relation(fields: [organizationId], references: [id])
+  evaluations    Evaluation[]
+
+  @@unique([userId, organizationId])
+}
+
+model Employment {
+  id                Int               @id @default(autoincrement())
+  employeeProfileId Int
+  organizationId    Int
+  jobTitle          String
+  startDate         DateTime
+  endDate           DateTime?
+  isCurrent         Boolean           @default(false)
+  verificationStatus EmploymentStatus @default(PENDING)
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  employeeProfile   EmployeeProfile   @relation(fields: [employeeProfileId], references: [id])
+  organization      Organization     @relation(fields: [organizationId], references: [id])
+  evaluations       Evaluation[]
+}
+
+model Evaluation {
+  id                    Int                @id @default(autoincrement())
+  employeeProfileId     Int
+  organizationId        Int
+  employmentId          Int
+  evaluatorMembershipId Int
+  createdByUserId       Int
+  title                 String
+  periodStart           DateTime?
+  periodEnd             DateTime?
+  status                EvaluationStatus  @default(DRAFT)
+  submittedAt           DateTime?
+  createdAt             DateTime           @default(now())
+  updatedAt             DateTime           @updatedAt
+
+  employeeProfile       EmployeeProfile    @relation(fields: [employeeProfileId], references: [id])
+  organization          Organization       @relation(fields: [organizationId], references: [id])
+  employment            Employment          @relation(fields: [employmentId], references: [id])
+  evaluator             OrganizationMember  @relation(fields: [evaluatorMembershipId], references: [id])
+  creator               User                @relation("EvaluationCreator", fields: [createdByUserId], references: [id])
+  ratings               EvaluationRating[]
+  response              EvaluationResponse?
+  disputes              EvaluationDispute[]
+}
+
+model EvaluationRating {
+  id           Int             @id @default(autoincrement())
+  evaluationId Int
+  category     RatingCategory
+  score        Int?
+  notObserved  Boolean         @default(false)
+  comment      String?
+
+  evaluation   Evaluation      @relation(fields: [evaluationId], references: [id])
+
+  @@unique([evaluationId, category])
+}
+
+model EvaluationResponse {
+  id           Int         @id @default(autoincrement())
+  evaluationId Int         @unique
+  responseText String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+
+  evaluation   Evaluation  @relation(fields: [evaluationId], references: [id])
+}
+
+model EvaluationDispute {
+  id                Int            @id @default(autoincrement())
+  evaluationId      Int
+  employeeProfileId Int
+  reason            String
+  details           String
+  status            DisputeStatus  @default(OPEN)
+  resolution        String?
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  evaluation        Evaluation     @relation(fields: [evaluationId], references: [id])
+  employeeProfile  EmployeeProfile @relation(fields: [employeeProfileId], references: [id])
+}
+
+model ProfileAccessGrant {
+  id                Int              @id @default(autoincrement())
+  employeeProfileId Int
+  organizationId    Int
+  grantedByUserId   Int
+  expiresAt         DateTime?
+  revokedAt         DateTime?
+  createdAt         DateTime         @default(now())
+
+  employeeProfile   EmployeeProfile  @relation(fields: [employeeProfileId], references: [id])
+  organization      Organization     @relation(fields: [organizationId], references: [id])
+  grantedBy         User              @relation("GrantCreator", fields: [grantedByUserId], references: [id])
+}
+
+model ProfileAccessLog {
+  id                Int              @id @default(autoincrement())
+  employeeProfileId Int
+  organizationId    Int
+  actorUserId       Int
+  action            String
+  accessedAt        DateTime         @default(now())
+
+  employeeProfile   EmployeeProfile  @relation(fields: [employeeProfileId], references: [id])
+  organization      Organization     @relation(fields: [organizationId], references: [id])
+  actor             User              @relation("AccessActor", fields: [actorUserId], references: [id])
+}
