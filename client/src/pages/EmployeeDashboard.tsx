@@ -10,6 +10,7 @@ import {
   BriefcaseBusiness,
   Building2,
   CalendarDays,
+  Copy,
 } from 'lucide-react'
 import axios from 'axios'
 import api from '../lib/api'
@@ -61,6 +62,7 @@ function EmployeeDashboard() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
+  const [copyMessage, setCopyMessage] = useState('')
 
   const [employments, setEmployments] = useState<Employment[]>([])
   const [employmentLoading, setEmploymentLoading] = useState(true)
@@ -169,6 +171,15 @@ function EmployeeDashboard() {
     navigate('/login')
   }
 
+  async function handleCopyEmployeeId() {
+    try {
+      await navigator.clipboard.writeText(String(profile?.id))
+      setCopyMessage('Employee ID copied!')
+    } catch {
+      setCopyMessage('Copy failed. Please select the ID manually.')
+    }
+  }
+
   function getStatusStyle(status: Employment['verificationStatus']) {
     if (status === 'VERIFIED') {
       return 'bg-green-50 text-green-700'
@@ -251,6 +262,33 @@ function EmployeeDashboard() {
               <p className="mt-1 break-all text-sm text-slate-500">
                 {profile.user.email}
               </p>
+
+              <div className="mt-4 rounded-xl bg-blue-50 p-4">
+                <p className="text-xs font-semibold uppercase tracking-wider text-blue-700">
+                  Your Employee ID
+                </p>
+                <div className="mt-2 flex items-center justify-between gap-3">
+                  <span className="text-lg font-bold text-slate-900">
+                    {profile.id}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={handleCopyEmployeeId}
+                    className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-blue-700 shadow-sm hover:bg-blue-100"
+                  >
+                    <Copy size={15} />
+                    Copy ID
+                  </button>
+                </div>
+                <p className="mt-2 text-xs text-slate-600">
+                  Share this ID with your employer to connect your employment record.
+                </p>
+                {copyMessage && (
+                  <p className="mt-2 text-xs font-medium text-blue-700">
+                    {copyMessage}
+                  </p>
+                )}
+              </div>
 
               <div className="mt-5 border-t border-slate-100 pt-4">
                 <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
