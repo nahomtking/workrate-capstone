@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   ArrowRight,
   ShieldCheck,
@@ -21,7 +22,6 @@ function App() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      {/* Navigation */}
       <header className="sticky top-0 z-50 border-b border-slate-100 bg-white/95 backdrop-blur">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
           <a href="#" className="flex items-center gap-2">
@@ -41,12 +41,12 @@ function App() {
           </div>
 
           <div className="hidden items-center gap-4 md:flex">
-            <a href="#get-started" className="text-sm font-semibold text-slate-700 hover:text-indigo-600">
+            <Link to="/login" className="text-sm font-semibold text-slate-700 hover:text-indigo-600">
               Sign in
-            </a>
-            <a href="#get-started" className="rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700">
+            </Link>
+            <Link to="/register" className="rounded-lg bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-600/20 transition hover:bg-indigo-700">
               Get started <ArrowRight className="ml-2 inline" size={16} />
-            </a>
+            </Link>
           </div>
 
           <button
@@ -65,16 +65,15 @@ function App() {
               <a onClick={() => setMenuOpen(false)} href="#employees">For employees</a>
               <a onClick={() => setMenuOpen(false)} href="#employers">For employers</a>
               <a onClick={() => setMenuOpen(false)} href="#trust">Trust & privacy</a>
-              <a onClick={() => setMenuOpen(false)} href="#get-started" className="rounded-lg bg-indigo-600 px-5 py-3 text-center text-white">
+              <Link onClick={() => setMenuOpen(false)} to="/register" className="rounded-lg bg-indigo-600 px-5 py-3 text-center text-white">
                 Get started
-              </a>
+              </Link>
             </div>
           </div>
         )}
       </header>
 
       <main>
-        {/* Hero */}
         <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-blue-50">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-2 lg:py-28">
             <div>
@@ -95,9 +94,9 @@ function App() {
               </p>
 
               <div className="mt-9 flex flex-col gap-4 sm:flex-row">
-                <a href="#get-started" className="rounded-xl bg-indigo-600 px-7 py-4 text-center font-semibold text-white shadow-xl shadow-indigo-600/20 transition hover:-translate-y-1 hover:bg-indigo-700">
+                <Link to="/register" className="rounded-xl bg-indigo-600 px-7 py-4 text-center font-semibold text-white shadow-xl shadow-indigo-600/20 transition hover:-translate-y-1 hover:bg-indigo-700">
                   Build your profile <ArrowRight className="ml-2 inline" size={18} />
-                </a>
+                </Link>
                 <a href="#how-it-works" className="rounded-xl border border-slate-200 bg-white px-7 py-4 text-center font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-600">
                   See how it works
                 </a>
@@ -109,7 +108,6 @@ function App() {
               </div>
             </div>
 
-            {/* Profile preview */}
             <div className="relative mx-auto w-full max-w-lg">
               <div className="absolute -right-8 -top-8 h-48 w-48 rounded-full bg-indigo-200/50 blur-3xl" />
               <div className="absolute -bottom-8 -left-8 h-48 w-48 rounded-full bg-blue-200/60 blur-3xl" />
@@ -189,7 +187,6 @@ function App() {
           </div>
         </section>
 
-        {/* Value proposition */}
         <section className="border-y border-slate-100 bg-white py-12">
           <div className="mx-auto grid max-w-7xl gap-8 px-6 sm:grid-cols-3">
             <div className="flex items-center justify-center gap-3">
@@ -216,7 +213,6 @@ function App() {
           </div>
         </section>
 
-        {/* How it works */}
         <section id="how-it-works" className="bg-slate-50 py-24">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-2xl text-center">
@@ -229,24 +225,9 @@ function App() {
 
             <div className="mt-16 grid gap-8 md:grid-cols-3">
               {[
-                {
-                  number: '01',
-                  icon: UserRound,
-                  title: 'Build your profile',
-                  description: 'Create your professional profile and add your work history, skills, and experience.',
-                },
-                {
-                  number: '02',
-                  icon: ClipboardCheck,
-                  title: 'Receive evaluations',
-                  description: 'Verified employers provide structured feedback based on real working relationships.',
-                },
-                {
-                  number: '03',
-                  icon: LockKeyhole,
-                  title: 'Share with confidence',
-                  description: 'Choose when to share your professional record with verified employers.',
-                },
+                { number: '01', icon: UserRound, title: 'Build your profile', description: 'Create your professional profile and add your work history, skills, and experience.' },
+                { number: '02', icon: ClipboardCheck, title: 'Receive evaluations', description: 'Verified employers provide structured feedback based on real working relationships.' },
+                { number: '03', icon: LockKeyhole, title: 'Share with confidence', description: 'Choose when to share your professional record with verified employers.' },
               ].map((step) => {
                 const Icon = step.icon
                 return (
@@ -266,18 +247,14 @@ function App() {
           </div>
         </section>
 
-        {/* Employees */}
         <section id="employees" className="py-24">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
             <div>
               <p className="text-sm font-bold uppercase tracking-widest text-indigo-600">For professionals</p>
-              <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight">
-                Your work deserves to be recognized.
-              </h2>
+              <h2 className="mt-4 text-4xl font-bold leading-tight tracking-tight">Your work deserves to be recognized.</h2>
               <p className="mt-6 leading-8 text-slate-600">
                 Build a professional record that goes beyond job titles and CV descriptions. Collect verified evaluations and take your work history with you as your career grows.
               </p>
-
               <ul className="mt-8 space-y-4">
                 {[
                   'Create and manage your professional profile',
@@ -293,9 +270,9 @@ function App() {
                 ))}
               </ul>
 
-              <a href="#get-started" className="mt-9 inline-flex items-center rounded-xl bg-indigo-600 px-6 py-4 font-semibold text-white transition hover:bg-indigo-700">
+              <Link to="/register" className="mt-9 inline-flex items-center rounded-xl bg-indigo-600 px-6 py-4 font-semibold text-white transition hover:bg-indigo-700">
                 Join as a professional <ArrowRight className="ml-2" size={18} />
-              </a>
+              </Link>
             </div>
 
             <div className="rounded-3xl bg-indigo-50 p-8 sm:p-12">
@@ -332,14 +309,11 @@ function App() {
           </div>
         </section>
 
-        {/* Employers */}
         <section id="employers" className="bg-slate-950 py-24 text-white">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 lg:grid-cols-2">
             <div>
               <p className="text-sm font-bold uppercase tracking-widest text-indigo-300">For employers</p>
-              <h2 className="mt-4 text-4xl font-bold leading-tight">
-                Make better-informed decisions with verified experience.
-              </h2>
+              <h2 className="mt-4 text-4xl font-bold leading-tight">Make better-informed decisions with verified experience.</h2>
               <p className="mt-6 leading-8 text-slate-300">
                 Establish your organization's credibility, verify employment relationships, and provide structured evaluations that help professionals demonstrate their capabilities.
               </p>
@@ -357,9 +331,9 @@ function App() {
                   </li>
                 ))}
               </ul>
-              <a href="#get-started" className="mt-9 inline-flex items-center rounded-xl bg-white px-6 py-4 font-semibold text-slate-950 transition hover:bg-indigo-100">
+              <Link to="/register" className="mt-9 inline-flex items-center rounded-xl bg-white px-6 py-4 font-semibold text-slate-950 transition hover:bg-indigo-100">
                 Register your organization <ArrowRight className="ml-2" size={18} />
-              </a>
+              </Link>
             </div>
 
             <div className="rounded-3xl border border-white/10 bg-white/5 p-8 sm:p-10">
@@ -404,7 +378,6 @@ function App() {
           </div>
         </section>
 
-        {/* Trust */}
         <section id="trust" className="py-24">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-2xl text-center">
@@ -435,7 +408,6 @@ function App() {
           </div>
         </section>
 
-        {/* CTA */}
         <section id="get-started" className="bg-indigo-600 py-20 text-white">
           <div className="mx-auto max-w-4xl px-6 text-center">
             <p className="text-sm font-bold uppercase tracking-widest text-indigo-200">Your next chapter starts here</p>
@@ -446,19 +418,18 @@ function App() {
               Build a professional reputation based on real experience, verified feedback, and trust.
             </p>
             <div className="mt-9 flex flex-col justify-center gap-4 sm:flex-row">
-              <a href="mailto:hello@workrate.example" className="rounded-xl bg-white px-7 py-4 font-semibold text-indigo-700 transition hover:bg-indigo-50">
+              <Link to="/register" className="rounded-xl bg-white px-7 py-4 font-semibold text-indigo-700 transition hover:bg-indigo-50">
                 Get started as an employee <ArrowRight className="ml-2 inline" size={18} />
-              </a>
-              <a href="mailto:hello@workrate.example" className="rounded-xl border border-indigo-300 px-7 py-4 font-semibold text-white transition hover:bg-indigo-500">
+              </Link>
+              <Link to="/register" className="rounded-xl border border-indigo-300 px-7 py-4 font-semibold text-white transition hover:bg-indigo-500">
                 Register as an employer
-              </a>
+              </Link>
             </div>
-            <p className="mt-5 text-xs text-indigo-200">Registration will be connected to the WorkRate account system as we build authentication.</p>
+            <p className="mt-5 text-xs text-indigo-200">Create your account to start building your professional reputation.</p>
           </div>
         </section>
       </main>
 
-      {/* Footer */}
       <footer className="bg-slate-950 py-10 text-slate-400">
         <div className="mx-auto flex max-w-7xl flex-col justify-between gap-7 px-6 md:flex-row md:items-center">
           <div className="flex items-center gap-2 text-white">
