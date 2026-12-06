@@ -202,7 +202,6 @@ function EmployeeDashboard() {
           >
             Sign out
           </button>
-        <EmployeeExperience />
         </div>
       </main>
     )
@@ -223,7 +222,6 @@ function EmployeeDashboard() {
             <LogOut size={16} />
             Sign out
           </button>
-        <EmployeeExperience />
         </div>
       </header>
 
@@ -238,7 +236,6 @@ function EmployeeDashboard() {
           <p className="mt-2 text-slate-600">
             Manage your professional identity and employment information.
           </p>
-        <EmployeeExperience />
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
@@ -462,8 +459,8 @@ function EmployeeDashboard() {
               )}
             </div>
           </section>
-        <EmployeeExperience />
         </div>
+        <EmployeeExperience />
       </section>
     </main>
   )
