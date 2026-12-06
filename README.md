@@ -14,6 +14,23 @@ The platform emphasizes employee control, verified employment relationships, pri
 | Live Frontend | https://workrate-capstone.vercel.app |
 | Backend API | https://workrate-api.onrender.com |
 
+## Application Screenshots
+
+### 1. Landing Page
+![WorkRate Landing Page](docs/screenshots/01-landing-page.png)
+
+### 2. Registration Page
+![WorkRate Registration](docs/screenshots/02-registration.png)
+
+### 3. Login Page
+![WorkRate Login](docs/screenshots/03-login.png)
+
+### 4. Employee Dashboard
+![WorkRate Employee Dashboard](docs/screenshots/04-employee-dashboard.png)
+
+### 5. Employer Dashboard
+![WorkRate Employer Dashboard](docs/screenshots/05-employer-dashboard.png)
+
 ## Problem Statement
 
 Traditional CVs and resumes provide limited information about a person's professional experience. They often do not capture structured workplace feedback, verified employment history, or an employee's opportunity to respond to evaluations.
