@@ -141,6 +141,7 @@ export class EvaluationsService {
       },
       include: {
         ratings: true,
+        response: true,
         organization: {
           select: {
             id: true,

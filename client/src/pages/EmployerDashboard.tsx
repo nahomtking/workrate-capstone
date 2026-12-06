@@ -12,6 +12,7 @@ import {
 import axios from 'axios'
 import api from '../lib/api'
 import { useAuth } from '../context/AuthContext'
+import EvaluationSection from '../components/EvaluationSection'
 
 interface Organization {
   id: number
@@ -546,6 +547,11 @@ function EmployerDashboard() {
             </div>
           )}
         </section>
+
+        <EvaluationSection
+          employments={employments}
+          organizationVerified={organization.verificationStatus === 'VERIFIED'}
+        />
 
         {organization.verificationStatus !== 'VERIFIED' && (
           <p className="mt-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-800">

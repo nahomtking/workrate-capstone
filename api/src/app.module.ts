@@ -11,6 +11,7 @@ import { EvaluationsModule } from './evaluations/evaluations.module';
 import { EmploymentsModule } from './employments/employments.module';
 import { ProfileAccessModule } from './profile-access/profile-access.module';
 import { EvaluationFeedbackModule } from './evaluation-feedback/evaluation-feedback.module';
+import { AdminModule } from './admin/admin.module';
 
 @Module({
   imports: [
@@ -25,6 +26,7 @@ import { EvaluationFeedbackModule } from './evaluation-feedback/evaluation-feedb
     EmploymentsModule,
     ProfileAccessModule,
     EvaluationFeedbackModule,
+    AdminModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useContext,
@@ -7,7 +6,7 @@ import {
 } from 'react'
 import api from '../lib/api'
 
-export type UserRole = 'EMPLOYEE' | 'EMPLOYER'
+export type UserRole = 'EMPLOYEE' | 'EMPLOYER' | 'ADMIN'
 
 export interface AuthUser {
   id: number
@@ -24,7 +23,7 @@ interface RegisterData {
   name: string
   email: string
   password: string
-  role: UserRole
+  role: 'EMPLOYEE' | 'EMPLOYER'
   organizationName?: string
 }
 
@@ -99,6 +98,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   )
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export function useAuth() {
   const context = useContext(AuthContext)
 

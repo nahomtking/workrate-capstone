@@ -1,4 +1,4 @@
-
+import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import EmployeeDashboard from './EmployeeDashboard'
 import EmployerDashboard from './EmployerDashboard'
@@ -12,6 +12,10 @@ function DashboardPage() {
 
   if (user?.role === 'EMPLOYER') {
     return <EmployerDashboard />
+  }
+
+  if (user?.role === 'ADMIN') {
+    return <Navigate to="/admin" replace />
   }
 
   return null
